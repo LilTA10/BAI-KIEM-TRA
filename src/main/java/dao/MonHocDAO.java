@@ -198,4 +198,12 @@ public class MonHocDAO {
         }
         return null;
     }
+    
+    public static void main(String[] args) {
+        MonHocDAO mhDAO = new MonHocDAO();
+        for(var mh : mhDAO.finAll())
+        {
+            System.out.println(mh);
+        }
+    }
 }
