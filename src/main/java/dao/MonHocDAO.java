@@ -12,7 +12,7 @@ public class MonHocDAO {
     // ================================
     // 1. LẤY TẤT CẢ MÔN HỌC
     // ================================
-    public List<MonHoc> finAll() {
+    public List<MonHoc> getAll() {
 
         List<MonHoc> list = new ArrayList<>();
 
@@ -99,11 +99,10 @@ public class MonHocDAO {
         return false;
     }
 
-
     // ================================
     // 4. XÓA MÔN HỌC
     // ================================
-    public boolean delete(String maMH) {
+    public boolean delete(String maMH) throws SQLException {
 
         String sql =
                 "DELETE FROM MONHOC " +
@@ -118,13 +117,8 @@ public class MonHocDAO {
 
             return ps.executeUpdate() > 0;
 
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
-
-        return false;
     }
-
 
     // ================================
     // 5. TÌM KIẾM MÔN HỌC
@@ -153,7 +147,7 @@ public class MonHocDAO {
 
                 while (rs.next()) {
                     MonHoc mh = new MonHoc();
-                    mh.setMaMH( rs.getString("MaMH"));
+                    mh.setMaMH(rs.getString("MaMH"));
                     mh.setTenMH(rs.getString("TenMH"));
                     mh.setSoTinChi(rs.getInt("SoTinChi"));
                     list.add(mh);
@@ -166,7 +160,6 @@ public class MonHocDAO {
 
         return list;
     }
-
 
     // ================================
     // 6. TÌM THEO MÃ MÔN HỌC
@@ -186,23 +179,29 @@ public class MonHocDAO {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                    MonHoc mh = new MonHoc();
-                    mh.setMaMH(rs.getString("MaMH"));
-                    mh.setTenMH(rs.getString("TenMH"));
-                    mh.setSoTinChi(rs.getInt("SoTinChi"));
-                    return mh;
-                }
-           
+                MonHoc mh = new MonHoc();
+                mh.setMaMH(rs.getString("MaMH"));
+                mh.setTenMH(rs.getString("TenMH"));
+                mh.setSoTinChi(rs.getInt("SoTinChi"));
+                return mh;
+            }
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return null;
     }
-    
+
+    // ================================
+    // 7. KIỂM TRA MÃ MÔN HỌC ĐÃ TỒN TẠI CHƯA
+    // ================================
+    public boolean checkExists(String maMH) {
+        return findById(maMH) != null;
+    }
+
     public static void main(String[] args) {
         MonHocDAO mhDAO = new MonHocDAO();
-        for(var mh : mhDAO.finAll())
-        {
+        for(var mh : mhDAO.getAll()) {
             System.out.println(mh);
         }
     }

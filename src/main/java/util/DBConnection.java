@@ -25,5 +25,13 @@ public class DBConnection {
             System.out.println(e.getMessage());
         }
         return conn;
+        
+    }
+    public static void main(String[] args) {
+        Connection conn = getConnection();
+        if(conn!=null)
+        {
+            System.out.println("Ket Noi Thanh Cong");
+        }
     }
 }

@@ -27,10 +27,6 @@
           <Group type="102" alignment="0" attributes="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
-                      <Component id="jScrollPane1" min="-2" pref="745" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
@@ -47,7 +43,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="txtTenMH" alignment="0" min="-2" pref="242" max="-2" attributes="0"/>
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="spSoTiet" min="-2" pref="103" max="-2" attributes="0"/>
+                                      <Component id="spSoTinChi" min="-2" pref="103" max="-2" attributes="0"/>
                                       <EmptySpace min="-2" pref="63" max="-2" attributes="0"/>
                                       <Component id="jLabel4" min="-2" pref="57" max="-2" attributes="0"/>
                                   </Group>
@@ -61,14 +57,18 @@
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Component id="btXoa" min="-2" pref="94" max="-2" attributes="0"/>
                                   </Group>
-                                  <Component id="txtKeyword" max="32767" attributes="0"/>
+                                  <Component id="txtTimKiem" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="btLamMoi" pref="119" max="32767" attributes="0"/>
-                                  <Component id="btTim" max="32767" attributes="0"/>
-                              </Group>
+                              <Component id="btLamMoi" min="-2" pref="119" max="-2" attributes="0"/>
                           </Group>
+                      </Group>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="1" attributes="0">
+                          <Component id="btTim" min="-2" pref="119" max="-2" attributes="0"/>
+                          <Component id="jScrollPane1" min="-2" pref="745" max="-2" attributes="0"/>
                       </Group>
                   </Group>
               </Group>
@@ -96,9 +96,9 @@
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabel3" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                  <Component id="spSoTiet" alignment="3" min="-2" pref="39" max="-2" attributes="0"/>
+                  <Component id="spSoTinChi" alignment="3" min="-2" pref="39" max="-2" attributes="0"/>
                   <Component id="jLabel4" alignment="3" min="-2" pref="39" max="-2" attributes="0"/>
-                  <Component id="txtKeyword" alignment="3" min="-2" pref="39" max="-2" attributes="0"/>
+                  <Component id="txtTimKiem" alignment="3" min="-2" pref="39" max="-2" attributes="0"/>
                   <Component id="btTim" alignment="3" min="-2" pref="44" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
@@ -123,6 +123,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="Th&#xea;m"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btThemActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btSua">
       <Properties>
@@ -131,6 +134,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="S&#x1eed;a"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btSuaActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btXoa">
       <Properties>
@@ -139,6 +145,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="X&#xf3;a"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btXoaActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btLamMoi">
       <Properties>
@@ -147,6 +156,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="L&#xe0;m m&#x1edb;i"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btLamMoiActionPerformed"/>
+      </Events>
     </Component>
     <Container class="javax.swing.JScrollPane" name="jScrollPane1">
       <AuxValues>
@@ -181,7 +193,7 @@
         <Property name="text" type="java.lang.String" value="S&#x1ed1; t&#xed;n ch&#x1ec9;"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JSpinner" name="spSoTiet">
+    <Component class="javax.swing.JSpinner" name="spSoTinChi">
       <Properties>
         <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor">
           <SpinnerModel initial="1" maximum="5" minimum="1" numberType="java.lang.Integer" stepSize="1" type="number"/>
@@ -193,7 +205,10 @@
         <Property name="text" type="java.lang.String" value="T&#xec;m ki&#x1ebf;m"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtKeyword">
+    <Component class="javax.swing.JTextField" name="txtTimKiem">
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtTimKiemActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btTim">
       <Properties>
@@ -202,6 +217,9 @@
         </Property>
         <Property name="text" type="java.lang.String" value="T&#xec;m"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btTimActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>
